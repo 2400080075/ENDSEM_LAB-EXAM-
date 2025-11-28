@@ -1,0 +1,34 @@
+import React, { useReducer } from "react";
+
+const initial = [
+  { id: 1, name: "John", status: "A" },
+  { id: 2, name: "Mary", status: "A" }
+];
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "P":
+      return state.map(s => s.id === action.id ? { ...s, status: "P" } : s);
+    case "A":
+      return state.map(s => s.id === action.id ? { ...s, status: "A" } : s);
+    default:
+      return state;
+  }
+}
+
+export default function App() {
+  const [data, dispatch] = useReducer(reducer, initial);
+
+  return (
+    <div>
+      <h3>Attendance</h3>
+      {data.map(s => (
+        <div key={s.id}>
+          {s.name} : {s.status}
+          <button onClick={() => dispatch({ type: "P", id: s.id })}>P</button>
+          <button onClick={() => dispatch({ type: "A", id: s.id })}>A</button>
+        </div>
+      ))}
+    </div>
+  );
+}
